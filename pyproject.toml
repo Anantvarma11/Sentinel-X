@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel-x"
+version = "1.8.1"
+description = "Cybersecurity tools + AI: optional nmap probes, ClamAV, and YARA with LangGraph analysts."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Sentinel-X contributors" }]
+keywords = ["security", "cybersecurity", "langgraph", "deepseek", "cli", "sentinel"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Operating System :: OS Independent",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+
+dependencies = [
+    "langgraph>=0.2.28",
+    "langchain-core>=0.3.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "openai>=1.40.0",
+    "anthropic>=0.34.0",
+    "httpx>=0.27.0",
+    "typer>=0.12.3",
+    "rich>=13.0.0",
+    "platformdirs>=4.2.0",
+    "psutil>=6.0.0",
+    "textual>=0.86.0",
+]
+
+[project.optional-dependencies]
+web = [
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+]
+# YARA scanning (requires OS libyara — e.g. brew install yara / apt install yara)
+security = [
+    "yara-python>=4.5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Anantvarma11/Sentinel-X"
+Repository = "https://github.com/Anantvarma11/Sentinel-X"
+Issues = "https://github.com/Anantvarma11/Sentinel-X/issues"
+
+[project.scripts]
+sentinel-x = "app.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
