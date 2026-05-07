@@ -1,7 +1,5 @@
 # Sentinel-X
 
-**Source:** [github.com/Anantvarma11/Sentinel-X](https://github.com/Anantvarma11/Sentinel-X)
-
 Local-first blend of **real security tools** (**nmap-style probes**, **ClamAV** `clamscan`/`clamdscan`, optional **YARA**) plus **multi-agent AI** (**AEGIS**, **ARGUS**, **NETRA**, **VIRUS**, **RISKOS**, **STRYX** over **LangGraph**). Pick **Claude**, **GPT**, or **DeepSeek** — one completion layer. Tool output is attached as structured JSON so the models can explain risks in **plain language** for people new to cybersecurity (when an LLM is configured).
 
 **Important:** Optional “network context” is **public egress metadata** (your machine’s public IP → geo/ASN via external APIs). It does **not** scan your LAN or neighbor devices.
