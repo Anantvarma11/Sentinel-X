@@ -9,7 +9,7 @@ description = "Cybersecurity tools + AI: optional nmap probes, ClamAV, and YARA 
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
-authors = [{ name = "Sentinel-X contributors" }]
+authors = [{ name = "Anant Varma" }, { name = "Sentinel-X contributors" }]
 keywords = ["security", "cybersecurity", "langgraph", "deepseek", "cli", "sentinel"]
 classifiers = [
     "Development Status :: 4 - Beta",
