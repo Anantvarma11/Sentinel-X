@@ -1,9 +1,9 @@
 name: Publish to PyPI
 
-# Publishes sentinel-x to PyPI when a GitHub release is published.
+# Publishes sentinel-x-ai to PyPI when a GitHub release is published.
 # Uses PyPI trusted publishing (OIDC), so no API token or secret is stored here.
 # One-time setup on PyPI: add a (pending) trusted publisher with
-#   owner: Anantvarma11, repository: Sentinel-X, workflow: publish.yml, environment: pypi
+#   PyPI project: sentinel-x-ai, owner: Anantvarma11, repository: Sentinel-X, workflow: publish.yml, environment: pypi
 
 on:
   release:
@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/sentinel-x
+      url: https://pypi.org/p/sentinel-x-ai
     permissions:
       id-token: write
     steps:

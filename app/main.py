@@ -107,7 +107,7 @@ class AnalyzeResponse(BaseModel):
     )
     yara_scan: dict[str, Any] | None = Field(
         default=None,
-        description="Optional YARA summary when sentinel-x[security] + env enabled.",
+        description="Optional YARA summary when sentinel-x-ai[security] + env enabled.",
     )
     mode: str | None = Field(
         default=None,

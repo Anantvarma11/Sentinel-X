@@ -88,3 +88,10 @@ def test_graph_compiles():
     from app.graph.workflow import get_compiled_graph
 
     assert get_compiled_graph() is not None
+
+
+def test_version_reads_installed_package_metadata():
+    from importlib.metadata import version
+
+    result = runner.invoke(app, ["version"])
+    assert result.stdout.strip() == version("sentinel-x-ai")

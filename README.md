@@ -24,9 +24,17 @@ Local-first blend of **real security tools** (**nmap-style probes**, **ClamAV** 
 
 ## Install
 
-Sentinel-X is **not published on PyPI yet**, so install it from GitHub. Use a virtual environment with Python 3.11+.
+Use a virtual environment with Python 3.11+. The package is called **`sentinel-x-ai`** on PyPI, and the command it installs is **`sentinel-x`**.
 
-Straight from GitHub:
+From PyPI (works once the first release is published):
+
+```bash
+pip install sentinel-x-ai
+pip install 'sentinel-x-ai[web]'        # optional: HTTP API (sentinel-x serve)
+pip install 'sentinel-x-ai[security]'   # optional: YARA (needs OS libyara, e.g. brew install yara)
+```
+
+Straight from GitHub (works today):
 
 ```bash
 python -m venv .venv
@@ -34,8 +42,8 @@ source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install "git+https://github.com/Anantvarma11/Sentinel-X.git"
 
 # Optional extras
-pip install "sentinel-x[web] @ git+https://github.com/Anantvarma11/Sentinel-X.git"       # HTTP API (sentinel-x serve)
-pip install "sentinel-x[security] @ git+https://github.com/Anantvarma11/Sentinel-X.git"  # YARA (needs OS libyara, e.g. brew install yara)
+pip install "sentinel-x-ai[web] @ git+https://github.com/Anantvarma11/Sentinel-X.git"       # HTTP API (sentinel-x serve)
+pip install "sentinel-x-ai[security] @ git+https://github.com/Anantvarma11/Sentinel-X.git"  # YARA (needs OS libyara, e.g. brew install yara)
 ```
 
 From a clone:
@@ -136,21 +144,25 @@ Useful flags:
 
 ## Publishing (maintainers)
 
-Not on PyPI yet. To publish a release later:
+Releases go to PyPI as **`sentinel-x-ai`** through `.github/workflows/publish.yml`, which uses PyPI trusted publishing, so no API token is stored anywhere.
 
-### PyPI
+One-time setup on PyPI (Your account → Publishing → add a pending publisher): project name `sentinel-x-ai`, owner `Anantvarma11`, repository `Sentinel-X`, workflow `publish.yml`, environment `pypi`.
+
+To release: bump `version` in `pyproject.toml`, then publish a GitHub release. The workflow builds the sdist and wheel, checks them with `twine check`, and uploads them.
+
+### PyPI (manual build check)
 
 ```bash
 pip install build twine
 python -m build
-twine upload dist/*
+twine check dist/*
 ```
 
 Source repository: [github.com/Anantvarma11/Sentinel-X](https://github.com/Anantvarma11/Sentinel-X).
 
 ### GitHub Releases
 
-Attach **wheel + sdist** from `dist/` built with `python -m build`. Until a release is published, users install from GitHub as shown in **Install**.
+Attach **wheel + sdist** from `dist/` built with `python -m build`. The publish workflow uploads the same files to PyPI.
 
 ## Docker (HTTP mode)
 

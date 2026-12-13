@@ -55,7 +55,7 @@ def _try_version() -> str:
     try:
         from importlib.metadata import version
 
-        return version("sentinel-x")
+        return version("sentinel-x-ai")
     except Exception:
         return "0.0.0-dev"
 
@@ -618,12 +618,12 @@ def cmd_serve(
     host: Annotated[str, typer.Option("--host", "-h", help="Bind address.")] = "127.0.0.1",
     port: Annotated[int, typer.Option("--port", "-p", help="HTTP port.")] = 8000,
 ) -> None:
-    """Run the optional HTTP API (requires pip install 'sentinel-x[web]')."""
+    """Run the optional HTTP API (requires pip install 'sentinel-x-ai[web]')."""
     try:
         import uvicorn
     except ImportError:
         typer.secho(
-            "Web extras not installed. Run: pip install 'sentinel-x[web]'",
+            "Web extras not installed. Run: pip install 'sentinel-x-ai[web]'",
             fg=typer.colors.RED,
             err=True,
         )

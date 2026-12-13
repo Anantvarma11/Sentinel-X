@@ -64,7 +64,7 @@ log = get_logger("sentinel.tui")
 
 def _pkg_version() -> str:
     try:
-        return version("sentinel-x")
+        return version("sentinel-x-ai")
     except PackageNotFoundError:
         return "dev"
 
