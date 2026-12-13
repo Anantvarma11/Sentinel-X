@@ -14,8 +14,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install package
-        run: pip install .
+      - name: Install package with test extra
+        run: pip install ".[test]"
       - name: CLI version
         run: sentinel-x version
       - name: Doctor (placeholder key)
@@ -24,3 +24,5 @@ jobs:
         run: sentinel-x doctor
       - name: Import graph
         run: python -c "from app.graph.workflow import get_compiled_graph; print('graph ok')"
+      - name: Run tests
+        run: pytest

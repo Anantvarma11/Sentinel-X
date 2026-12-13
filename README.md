@@ -6,7 +6,7 @@ Local-first blend of **real security tools** (**nmap-style probes**, **ClamAV** 
 
 **Host posture (real local signals):** On the machine running the CLI or HTTP server, Sentinel-X can attach a **read-only psutil snapshot** (memory/disk/load, connection-status counts, sample listening ports). That is **honest telemetry**, not a CVE sweep or malware scan — deeper inspection belongs to EDR, vuln scanners, or tools you integrate yourself.
 
-**Probe scan (inventory + optional offensive tooling):** When enabled (default), **`analyze`** attaches **`probe_scan`**: interfaces, **listening** sockets, **localhost** TCP connect sweep, optional **`SENTINEL_PROBE_TCP_TARGETS`**, optional **`nmap`** (`SENTINEL_NMAP_PROFILE` = `fast` | `service` | `vuln`). Optional **ClamAV** uses **`clamdscan`** when available (**auto**) or **`clamscan`**. Optional **YARA** requires **`pip install 'sentinel-x[security]'`** plus OS **libyara**, then **`SENTINEL_YARA_*`**. All of this is **evidence for the AI** — shown in Markdown **before** the narrative — not a full enterprise SOC substitute.
+**Probe scan (local inventory + optional active scanning):** When enabled (default), **`analyze`** attaches **`probe_scan`**: interfaces, **listening** sockets and a **localhost** TCP connect check. Active scanning of other hosts is **off by default** and only runs against targets you set and are authorized to scan: **`SENTINEL_PROBE_TCP_TARGETS`** for TCP connect checks, and **`nmap`** (needs `SENTINEL_NMAP_ENABLED=true`, a `SENTINEL_NMAP_TARGET`, and `SENTINEL_NMAP_PROFILE` = `fast` | `service` | `vuln`). Optional **ClamAV** uses **`clamdscan`** when available (**auto**) or **`clamscan`**. Optional **YARA** requires the **`[security]`** extra (see Install) plus OS **libyara**, then **`SENTINEL_YARA_*`**. All of this is **evidence for the AI** — shown in Markdown **before** the narrative — not a full enterprise SOC substitute.
 
 **Honest limits:** Remote checks need **your** authorized targets and tooling. **ClamAV/YARA** only cover **paths and rules you configure** — not silent whole-disk EDR.
 
@@ -22,30 +22,51 @@ Local-first blend of **real security tools** (**nmap-style probes**, **ClamAV** 
 - **Supported environments:** **Windows**, **macOS**, and **Linux** (and other Unix-like systems Python supports). Paths use **`platformdirs`** (config + SQLite under your user profile). Local telemetry uses **`psutil`**; some OS builds restrict socket/process visibility unless you grant the terminal elevated rights or privacy exceptions — disable **`SENTINEL_HOST_SCAN_ENABLED`** / **`SENTINEL_PROBE_SCAN_ENABLED`** or use **`--no-local-scan`** / **`include_local_host_scan: false`** if enumeration fails.
 - **Optional:** an API key from **Anthropic**, **OpenAI**, or **DeepSeek** for full LangGraph + chat. Without a key, **`sentinel-x analyze`** still runs using **offline heuristics** when `SENTINEL_HEURISTIC_FALLBACK` is left at its default (`true`).
 
-## Install (users)
+## Install
 
-From PyPI (after you publish):
+Sentinel-X is **not published on PyPI yet**, so install it from GitHub. Use a virtual environment with Python 3.11+.
+
+Straight from GitHub:
 
 ```bash
-pip install sentinel-x
-pip install 'sentinel-x[security]'   # optional YARA rules engine (needs OS libyara)
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install "git+https://github.com/Anantvarma11/Sentinel-X.git"
+
+# Optional extras
+pip install "sentinel-x[web] @ git+https://github.com/Anantvarma11/Sentinel-X.git"       # HTTP API (sentinel-x serve)
+pip install "sentinel-x[security] @ git+https://github.com/Anantvarma11/Sentinel-X.git"  # YARA (needs OS libyara, e.g. brew install yara)
 ```
 
-From this repository:
+From a clone:
 
 ```bash
+git clone https://github.com/Anantvarma11/Sentinel-X.git
 cd Sentinel-X
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install .
-pip install '.[security]'   # optional: YARA (requires libyara on the OS, e.g. brew install yara)
+pip install '.[web]'        # optional: HTTP API
+pip install '.[security]'   # optional: YARA (requires libyara on the OS)
 ```
 
-Optional HTTP API:
+On macOS or Linux, `./start.sh` does the same from a clone (creates `.venv`, installs, opens the TUI).
+
+Check it works (no API key needed):
 
 ```bash
-pip install 'sentinel-x[web]'
+sentinel-x version
+sentinel-x doctor
 ```
+
+## Development and tests
+
+```bash
+pip install -e '.[test]'
+pytest
+```
+
+The test suite runs fully offline: no API key, no network calls and no local scanning. It covers the offline heuristic pipeline, RISKOS fusion, settings and LLM provider selection, vendor error handling, the SQLite store, scan option parsing and the CLI (via Typer's `CliRunner`). CI runs it on every push and pull request.
 
 ## Configure (recommended)
 
@@ -98,7 +119,7 @@ sentinel-x sessions            # --session recall keys
 sentinel-x sessions --show mycase
 sentinel-x chat                # interactive REPL (/exit to quit)
 sentinel-x chat "How do I harden RDP?" --stream
-sentinel-x serve               # HTTP API on http://127.0.0.1:8000 (needs [web])
+sentinel-x serve               # HTTP API on http://127.0.0.1:8000 (needs the [web] extra)
 ```
 
 Useful flags:
@@ -113,7 +134,9 @@ Useful flags:
 
 `POST /analyze` responses include optional **`mode`**: `llm` or `offline`.
 
-## Publish for downloads
+## Publishing (maintainers)
+
+Not on PyPI yet. To publish a release later:
 
 ### PyPI
 
@@ -127,7 +150,7 @@ Source repository: [github.com/Anantvarma11/Sentinel-X](https://github.com/Anant
 
 ### GitHub Releases
 
-Attach **wheel + sdist** from `dist/` built with `python -m build`. Users can also `pip install git+https://github.com/Anantvarma11/Sentinel-X.git`.
+Attach **wheel + sdist** from `dist/` built with `python -m build`. Until a release is published, users install from GitHub as shown in **Install**.
 
 ## Docker (HTTP mode)
 
