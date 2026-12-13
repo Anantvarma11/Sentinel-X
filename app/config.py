@@ -85,7 +85,7 @@ class Settings(BaseSettings):
     # auto | clamscan | clamdscan — auto prefers daemon client when on PATH.
     sentinel_clamav_mode: str = "auto"
 
-    # --- Optional YARA (pip install 'sentinel-x[security]'; needs libyara) ---
+    # --- Optional YARA (pip install 'sentinel-x-ai[security]'; needs libyara) ---
     sentinel_yara_enabled: bool = False
     # Comma-separated rule files or directories containing .yar/.yara
     sentinel_yara_rules: str = ""

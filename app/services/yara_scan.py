@@ -1,5 +1,5 @@
 """
-Optional YARA file scanning via yara-python (install: pip install 'sentinel-x[security]').
+Optional YARA file scanning via yara-python (install: pip install 'sentinel-x-ai[security]').
 
 Requires libyara on the system. Compiled rules + explicit scan roots only.
 """
@@ -75,7 +75,7 @@ def run_yara_scan(
         return {
             "enabled": True,
             "skipped": True,
-            "reason": "yara-python not installed — pip install 'sentinel-x[security]' (needs libyara)",
+            "reason": "yara-python not installed — pip install 'sentinel-x-ai[security]' (needs libyara)",
         }
 
     rule_files = _collect_rule_files(rule_paths)

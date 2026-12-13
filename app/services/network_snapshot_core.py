@@ -16,7 +16,7 @@ DISCLAIMER = (
     "The `enrichment` field (when present) describes public egress metadata only — geo/ISP/ASN from an external "
     "database. It does not describe LAN discovery. Separately, this same JSON object may include "
     "`host_posture`, `probe_scan` (listeners, TCP probes, optional nmap), `malware_scan` (optional ClamAV), "
-    "and `yara_scan` (optional YARA via sentinel-x[security]) when enabled — operator-configured evidence for "
+    "and `yara_scan` (optional YARA via sentinel-x-ai[security]) when enabled — operator-configured evidence for "
     "the AI to interpret; not implicit authorization to probe third parties."
 )
 
